@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8443:8443"
+    environment:
+      ALICE_PASSWORD: ${ALICE_PASSWORD:-}
+      BOB_PASSWORD: ${BOB_PASSWORD:-}
+      ALICE_PUBLIC_KEY: ${ALICE_PUBLIC_KEY:-}
+      BOB_PUBLIC_KEY: ${BOB_PUBLIC_KEY:-}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - app-data:/app/backend/data
+      - ./backend/certs/server.pem:/app/backend/certs/server.pem:ro
+      - ./backend/certs/server.key:/app/backend/certs/server.key:ro
+volumes:
+  app-data:
